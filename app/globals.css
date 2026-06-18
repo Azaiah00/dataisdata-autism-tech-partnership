@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Brand tokens + base canvas                                          */
+/* DataIsData = connector behind the green curtain. Dark graphite       */
+/* canvas, metallic silver detailing, teal/gold connection accents.       */
+/* Motif: brokered lattice — nodes linked into alignment.               */
+/* ------------------------------------------------------------------ */
+:root {
+  --graphite: #14202e;
+  --charcoal: #233140;
+  --platinum: #c8ced6;
+  --mist: #eef1f5;
+  --teal: #0e9aa3;
+  --gold: #e0a82e;
+  --ink: #16263b;
+}
+
+html {
+  /* Lenis drives scrolling; keep native smooth off so they don't fight. */
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--graphite);
+  color: var(--mist);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Faint metallic vignette so the dark canvas reads like polished hardware. */
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(200, 206, 214, 0.06), transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(14, 154, 163, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Display headlines use the serif family by default. */
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Brushed-silver text fill for metallic wordmark-style headings. */
+  .text-silver {
+    background: linear-gradient(
+      100deg,
+      #9aa4ad 0%,
+      #eef1f5 25%,
+      #c8ced6 50%,
+      #ffffff 60%,
+      #aab2bb 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Polished-chrome text: a VERTICAL metallic gradient (bright top, dark
+     bottom) that matches the real DataIsData wordmark. Used by <Wordmark>. */
+  .text-chrome {
+    background: linear-gradient(
+      to bottom,
+      #f7f9fb 0%,
+      #d4dae1 32%,
+      #aab2bc 52%,
+      #cdd3da 70%,
+      #7c8590 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Subtle bevel: a faint dark edge below to lift it off the dark canvas. */
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cursor: use the normal OS mouse (no custom/eased cursor — it lagged).*/
+/* We just theme it lightly to match the brand: form controls get a    */
+/* teal accent, and interactive elements show the standard pointer.     */
+/* ------------------------------------------------------------------ */
+:root {
+  accent-color: var(--teal);
+}
+
+a,
+button,
+[role="button"],
+summary {
+  cursor: pointer;
+}
+
+/* Lenis recommended styles for smooth scrolling. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: respect the user's OS setting.                      */
+/* Disable smooth easing, shimmer, and heavy transitions.              */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

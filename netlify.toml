@@ -1,0 +1,7 @@
+# Netlify build for Next.js 14 App Router.
+# The Next.js plugin handles serverless functions + static assets.
+[build]
+  command = "npm run build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
